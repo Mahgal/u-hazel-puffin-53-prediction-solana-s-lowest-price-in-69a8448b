@@ -21,7 +21,7 @@ LINE = (
 def main() -> None:
     line = LINE.strip()
     assert 1 <= len(line) <= 180, len(line)
-    assert "\n" not in line
+    assert "\n" not in line and line.startswith("$57.86")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
